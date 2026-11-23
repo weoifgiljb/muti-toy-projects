@@ -1,0 +1,2699 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>官网常用样式与动画效果速查｜可视化互动指南</title>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #10b981;
+      --accent-soft: #ecfdf5;
+      --warn: #f59e0b;
+      --warn-soft: #fffbeb;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+      --shadow-hover: 0 16px 32px -10px rgba(37, 99, 235, 0.16), 0 4px 12px rgba(15, 23, 42, 0.06);
+      --dur: 0.35s;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 100px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(180deg, #ffffff 0%, #f6f8fc 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 36px 24px 28px;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .hero h1 {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      max-width: 680px;
+    }
+
+    /* Speed control box */
+    .speed-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+      min-width: 280px;
+    }
+
+    .speed-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .speed-title span {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .speed-btns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .speed-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .speed-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .speed-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Sticky filter bar */
+    .toolbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(246, 248, 252, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+    }
+
+    .toolbar {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-tab {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-tab:hover { border-color: var(--primary); color: var(--primary); }
+    .filter-tab.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: #fff;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 0 1 280px;
+      min-width: 240px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 8px 12px 8px 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 13px;
+      pointer-events: none;
+    }
+
+    /* Main sections */
+    .main {
+      padding: 28px 24px 40px;
+    }
+
+    .category-section {
+      margin-bottom: 42px;
+    }
+
+    .category-section.hidden { display: none; }
+
+    .cat-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .cat-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cat-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .cat-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(355px, 1fr));
+      gap: 20px;
+    }
+
+    /* Motion Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card.hidden { display: none; }
+    .card.selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16), var(--shadow-md);
+    }
+
+    .card-head {
+      padding: 16px 18px 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .card-en {
+      display: inline-block;
+      margin-top: 3px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 1px 7px;
+      border-radius: 5px;
+    }
+
+    .pick-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pick-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .card.selected .pick-btn {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Stage */
+    .stage {
+      position: relative;
+      margin: 0 18px;
+      height: 176px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+      border: 1px solid #e2e8f0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .stage-badge {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      padding: 2px 8px;
+      border-radius: 999px;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .stage-action {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 5;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .stage-action:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #fff;
+    }
+
+    /* Info body */
+    .card-body {
+      padding: 14px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .meta-row {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .meta-row strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .prompt-box {
+      margin-top: auto;
+      background: var(--surface-soft);
+      border: 1px dashed var(--border-strong);
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .prompt-text {
+      font-size: 12.5px;
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .prompt-label {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      border: none;
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Tip banner */
+    .tip-banner {
+      background: var(--warn-soft);
+      border: 1px solid #fde68a;
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      font-size: 13.5px;
+      color: #92400e;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .tip-banner strong { color: #78350f; }
+
+    /* ================= STYLE LIBRARY MOCKUPS ================= */
+    .card-code {
+      display: inline-block;
+      margin-right: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: #047857;
+      background: var(--accent-soft);
+      border: 1px solid #a7f3d0;
+      padding: 1px 6px;
+      border-radius: 5px;
+      vertical-align: middle;
+    }
+
+    .style-stage {
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      padding: 14px;
+    }
+
+    /* S-01 Hero Left-Text Right-Image */
+    .mock-hero {
+      width: 100%;
+      height: 122px;
+      margin-top: 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 10px;
+      align-items: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mh-left { display: flex; flex-direction: column; gap: 6px; }
+    .mh-pill { width: 52px; height: 10px; border-radius: 99px; background: #dbeafe; }
+    .mh-h1 { width: 92%; height: 11px; border-radius: 4px; background: #0f172a; }
+    .mh-h1.short { width: 68%; }
+    .mh-sub { width: 85%; height: 6px; border-radius: 3px; background: #cbd5e1; }
+    .mh-btns { display: flex; gap: 5px; margin-top: 4px; }
+    .mh-btn-p { width: 52px; height: 16px; border-radius: 5px; background: var(--primary); }
+    .mh-btn-s { width: 42px; height: 16px; border-radius: 5px; background: #e2e8f0; }
+
+    .mh-right {
+      height: 100%;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #dbeafe 0%, #e0f2fe 100%);
+      border: 1px solid #bfdbfe;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .mh-chat-row { display: flex; gap: 5px; align-items: center; }
+    .mh-av { width: 14px; height: 14px; border-radius: 50%; background: #3b82f6; flex-shrink: 0; }
+    .mh-av.g { background: #10b981; }
+    .mh-bbl { height: 12px; flex: 1; border-radius: 6px; background: #fff; }
+    .mh-bbl.sm { max-width: 72%; background: #eff6ff; }
+
+    /* S-02 3-Column Value Cards */
+    .mock-3col {
+      width: 100%;
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .m3-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .m3-ico {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .m3-t { height: 8px; width: 78%; border-radius: 3px; background: #1e293b; }
+    .m3-l { height: 5px; width: 100%; border-radius: 3px; background: #cbd5e1; }
+    .m3-l.s { width: 70%; }
+
+    /* S-03 Alternating Z-Pattern */
+    .mock-alt {
+      width: 100%;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ma-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+
+    .ma-txt { display: flex; flex-direction: column; gap: 5px; }
+    .ma-img {
+      height: 36px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #dbeafe, #e0e7ff);
+      border: 1px solid #c7d2fe;
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* S-04 Channel / Integration Grid */
+    .mock-ch-grid {
+      width: 100%;
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .mch-cell {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* S-05 Stats Banner */
+    .mock-stats {
+      width: 100%;
+      margin-top: 12px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      border-radius: 11px;
+      padding: 14px 12px;
+      color: #fff;
+      text-align: center;
+    }
+
+    .ms-title {
+      font-size: 11px;
+      color: #bfdbfe;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .ms-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .ms-item {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 8px 4px;
+    }
+
+    .ms-num { font-size: 15px; font-weight: 800; color: #fff; line-height: 1.2; }
+    .ms-lbl { font-size: 9.5px; color: #cbd5e1; margin-top: 2px; }
+
+    /* S-06 Bottom CTA Card */
+    .mock-cta {
+      width: 100%;
+      margin-top: 12px;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 55%, #3b82f6 100%);
+      border-radius: 12px;
+      padding: 16px 14px;
+      color: #fff;
+      text-align: center;
+      box-shadow: 0 10px 20px -8px rgba(37, 99, 235, 0.45);
+    }
+
+    .mcta-h { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .mcta-p { font-size: 10.5px; color: #dbeafe; margin-bottom: 10px; }
+    .mcta-btns { display: inline-flex; gap: 8px; }
+    .mcta-b1 { background: #fff; color: var(--primary); font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
+    .mcta-b2 { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.35); color: #fff; font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 999px; }
+
+    /* ================= DEMO STYLES ================= */
+
+    /* 1. Fade In Up */
+    .demo-fade-box {
+      width: 100%;
+      max-width: 260px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .demo-fade-box .df-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .demo-fade-box .df-h {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .demo-fade-box .df-p {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .anim-fade-up {
+      animation: fadeInUp var(--dur) var(--ease) both;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 2. Stagger */
+    .demo-stagger-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+      padding-top: 10px;
+    }
+
+    .stagger-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stagger-item .si-ico {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      margin: 0 auto 6px;
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .stagger-item .si-t {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .anim-stagger-1 { animation: fadeInUp var(--dur) var(--ease) 0.05s both; }
+    .anim-stagger-2 { animation: fadeInUp var(--dur) var(--ease) 0.18s both; }
+    .anim-stagger-3 { animation: fadeInUp var(--dur) var(--ease) 0.31s both; }
+
+    /* 3. Scale / Zoom In */
+    .demo-zoom-modal {
+      width: 230px;
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 12px 26px -8px rgba(37, 99, 235, 0.22);
+      text-align: center;
+    }
+
+    .demo-zoom-modal .zm-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .demo-zoom-modal .zm-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .anim-zoom-in {
+      animation: zoomPop var(--dur) cubic-bezier(0.34, 1.4, 0.64, 1) both;
+    }
+
+    @keyframes zoomPop {
+      from { opacity: 0; transform: scale(0.82); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* 4. Text Rotate / Typewriter */
+    .demo-text-stage {
+      text-align: center;
+      padding-top: 8px;
+    }
+
+    .demo-text-line {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .rotate-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 106px;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .rotate-word {
+      display: inline-block;
+      transition: transform var(--dur) var(--ease), opacity var(--dur) ease;
+    }
+
+    .rotate-word.out { opacity: 0; transform: translateY(-14px); }
+    .rotate-word.pre { opacity: 0; transform: translateY(14px); transition: none; }
+
+    .type-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 16px;
+      background: #fff;
+      margin-left: 2px;
+      animation: blink 0.8s steps(1) infinite;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .demo-text-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    /* 5. Hover Lift */
+    .demo-lift-card {
+      width: 230px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) ease;
+    }
+
+    .demo-lift-card:hover,
+    .demo-lift-card.is-demo {
+      transform: translateY(-7px);
+      box-shadow: 0 18px 30px -10px rgba(37, 99, 235, 0.25), 0 6px 14px rgba(15, 23, 42, 0.08);
+      border-color: #93c5fd;
+    }
+
+    /* 6. Border Glow & Shimmer */
+    .demo-glow-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding-top: 12px;
+    }
+
+    .shimmer-btn {
+      position: relative;
+      overflow: hidden;
+      border: none;
+      background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.45);
+      transition: transform 0.2s ease;
+    }
+
+    .shimmer-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.55) 50%, transparent 80%);
+      transition: left calc(var(--dur) * 1.4) ease;
+    }
+
+    .shimmer-btn:hover::after,
+    .shimmer-btn.is-demo::after {
+      left: 140%;
+    }
+
+    .glow-card {
+      position: relative;
+      width: 220px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-align: center;
+      cursor: pointer;
+      transition: border-color var(--dur) ease, box-shadow var(--dur) ease;
+    }
+
+    .glow-card:hover,
+    .glow-card.is-demo {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14), 0 8px 20px -6px rgba(37, 99, 235, 0.28);
+      color: var(--text);
+    }
+
+    /* 7. Image Zoom on Hover */
+    .demo-img-card {
+      width: 220px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .demo-img-box {
+      height: 92px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #dbeafe 0%, #c7d2fe 50%, #e0f2fe 100%);
+      position: relative;
+    }
+
+    .demo-img-art {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform calc(var(--dur) * 1.2) var(--ease);
+    }
+
+    .demo-img-card:hover .demo-img-art,
+    .demo-img-card.is-demo .demo-img-art {
+      transform: scale(1.12);
+    }
+
+    .mock-ui-win {
+      width: 136px;
+      height: 64px;
+      background: #fff;
+      border-radius: 8px;
+      padding: 8px;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .mock-bar { height: 7px; border-radius: 4px; background: #e2e8f0; }
+    .mock-bar.b1 { width: 55%; background: #3b82f6; }
+    .mock-bar.b2 { width: 85%; }
+    .mock-bar.b3 { width: 70%; background: #bfdbfe; }
+
+    .demo-img-caption {
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* 8. Accordion */
+    .demo-acc {
+      width: 100%;
+      max-width: 290px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 12px;
+    }
+
+    .acc-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      overflow: hidden;
+    }
+
+    .acc-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .acc-arrow {
+      font-size: 11px;
+      color: var(--text-muted);
+      transition: transform var(--dur) var(--ease);
+    }
+
+    .acc-item.open .acc-arrow { transform: rotate(180deg); color: var(--primary); }
+
+    .acc-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows var(--dur) var(--ease);
+    }
+
+    .acc-item.open .acc-panel { grid-template-rows: 1fr; }
+
+    .acc-inner {
+      overflow: hidden;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      padding: 0 12px;
+    }
+
+    .acc-inner p { padding: 0 0 9px; }
+
+    /* 9. Tab Indicator Slide */
+    .demo-tabs-wrap {
+      width: 100%;
+      max-width: 290px;
+      padding-top: 12px;
+    }
+
+    .demo-tab-bar {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 9px;
+      margin-bottom: 10px;
+    }
+
+    .demo-tab-slider {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: calc((100% - 6px) / 3);
+      height: calc(100% - 6px);
+      background: #fff;
+      border-radius: 7px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+      transition: transform var(--dur) var(--ease);
+    }
+
+    .demo-tab-btn {
+      position: relative;
+      z-index: 2;
+      border: none;
+      background: transparent;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 5px 4px;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+
+    .demo-tab-btn.active { color: var(--primary); }
+
+    .demo-tab-content {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: opacity var(--dur) ease, transform var(--dur) var(--ease);
+    }
+
+    .demo-tab-content.fade-out { opacity: 0; transform: translateY(4px); }
+
+    .tab-dot-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    /* 10. Sticky Scroll */
+    .demo-sticky-box {
+      width: 100%;
+      height: 132px;
+      margin-top: 14px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      overflow: hidden;
+    }
+
+    .sticky-left {
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-right: 1px solid var(--border);
+      scroll-behavior: smooth;
+    }
+
+    .sticky-step {
+      padding: 10px 8px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      border: 1px solid transparent;
+      font-size: 11px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .sticky-step.active {
+      background: var(--primary-soft);
+      border-color: #93c5fd;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .sticky-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      background: #f8fafc;
+    }
+
+    .sticky-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      padding: 10px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      transition: background var(--dur) ease, transform var(--dur) var(--ease);
+    }
+
+    /* 11. Parallax */
+    .demo-parallax-box {
+      width: 100%;
+      height: 132px;
+      margin-top: 14px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      position: relative;
+      overflow: hidden;
+      cursor: ew-resize;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .px-bg-orb {
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(96, 165, 250, 0.55), transparent 70%);
+      left: 16%;
+      top: 10%;
+      transition: transform 0.15s ease-out;
+    }
+
+    .px-mid-tag {
+      position: absolute;
+      right: 16px;
+      top: 16px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(4px);
+      color: #e0f2fe;
+      font-size: 10.5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      transition: transform 0.15s ease-out;
+    }
+
+    .px-front-card {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s ease-out;
+    }
+
+    .px-slider {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 140px;
+      z-index: 5;
+      accent-color: #60a5fa;
+    }
+
+    /* 12. Count Up */
+    .demo-count-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+      padding-top: 12px;
+    }
+
+    .count-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 6px;
+      text-align: center;
+    }
+
+    .count-num {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .count-lbl {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* 13. Marquee */
+    .demo-marquee-wrap {
+      width: 100%;
+      overflow: hidden;
+      padding: 18px 0 6px;
+      mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 10px;
+      width: max-content;
+      animation: marqueeRun 14s linear infinite;
+    }
+
+    .demo-marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeRun {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .logo-chip {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .logo-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    /* 14. Float / Pulse */
+    .demo-float-scene {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+      padding-top: 10px;
+    }
+
+    .online-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid #a7f3d0;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #065f46;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pulse-wrap {
+      position: relative;
+      width: 10px;
+      height: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pulse-core {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      position: relative;
+      z-index: 2;
+    }
+
+    .pulse-ring {
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.45);
+      animation: pulseRing 2s ease-out infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.6); opacity: 0.9; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+
+    .float-bubble {
+      background: #fff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px 12px 12px 4px;
+      padding: 9px 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--primary);
+      box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.2);
+      animation: gentleFloat 3.2s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    /* Floating combo bar */
+    .combo-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translate(-50%, 120px);
+      z-index: 50;
+      width: min(760px, calc(100% - 32px));
+      background: #0f172a;
+      color: #fff;
+      border-radius: 16px;
+      padding: 12px 16px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      transition: transform 0.3s var(--ease);
+    }
+
+    .combo-bar.show { transform: translate(-50%, 0); }
+
+    .combo-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .combo-title {
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .combo-warn {
+      font-size: 11px;
+      color: #fcd34d;
+      font-weight: 500;
+    }
+
+    .combo-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .combo-tag {
+      font-size: 11.5px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .combo-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-ghost {
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: transparent;
+      color: #cbd5e1;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover { color: #fff; border-color: rgba(255, 255, 255, 0.5); }
+
+    .btn-primary {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { background: #3b82f6; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translate(-50%, -20px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 100;
+      background: #0f172a;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.25);
+      transition: all 0.25s var(--ease);
+    }
+
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .empty-state.show { display: block; }
+
+    @media (max-width: 640px) {
+      .hero { padding: 24px 16px 20px; }
+      .toolbar-wrap { padding: 10px 16px; }
+      .main { padding: 20px 16px 32px; }
+      .grid { grid-template-columns: 1fr; }
+      .speed-box { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container hero-top">
+      <div>
+        <div class="badge-pill"><span class="badge-dot"></span>官网页面指南 · 样式库 & 动效库可视化速查</div>
+        <h1>官网常用样式 & 动画效果速查（不用背，看着挑）</h1>
+        <p>
+          提需求时不用懂前端布局和动画代码。先挑<strong>常用页面版式（S-01 ~ S-06）</strong>，再在下方<strong>悬停、点击或点「重播」</strong>体验 14 种常见动效，勾选后一键生成发给 Codex 的完整需求话术。
+        </p>
+      </div>
+
+      <div class="speed-box">
+        <div class="speed-title">
+          感受动效节奏对比
+          <span>建议 0.2～0.5s</span>
+        </div>
+        <div class="speed-btns">
+          <button class="speed-btn active" data-speed="0.28s">利落 0.28s</button>
+          <button class="speed-btn" data-speed="0.5s">舒缓 0.5s</button>
+          <button class="speed-btn" data-speed="1.05s">偏慢 1.05s</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar-wrap">
+    <div class="toolbar">
+      <div class="filter-tabs" role="tablist">
+        <button class="filter-tab active" data-cat="all">全部（20）</button>
+        <button class="filter-tab" data-cat="style">📐 常用版式（6）</button>
+        <button class="filter-tab" data-cat="enter">① 进场出现（4）</button>
+        <button class="filter-tab" data-cat="hover">② 悬停与点击（5）</button>
+        <button class="filter-tab" data-cat="scroll">③ 滚动联动（3）</button>
+        <button class="filter-tab" data-cat="loop">④ 循环展示（2）</button>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input id="searchInput" type="text" placeholder="搜样式编号或动效，如：S-01 / 跑马灯" />
+      </div>
+    </div>
+  </div>
+
+  <main class="main container">
+
+    <!-- 0. 官网常用版式样式库 -->
+    <section class="category-section" data-section="style">
+      <div class="cat-header">
+        <h2 class="cat-title"><span class="cat-num" style="background:#ecfdf5;color:#047857;">S</span>官网常用版式样式库（先定结构，复用最快）</h2>
+        <span class="cat-desc">对应页面布局速选清单，可直接报编号给 Codex</span>
+      </div>
+      <div class="grid">
+
+        <!-- S-01 -->
+        <article class="card" data-cat="style" data-kind="style" data-code="S-01" data-name="左文右图首屏（Hero）" data-en="Hero Split" data-keywords="s-01 左文右图 首屏 hero 常规 功能页 解决方案" data-prompt="首屏采用 S-01 左文右图结构（标准左文右图首屏），左侧放主标题、核心卖点与主次 CTA 按钮，右侧放产品工作台示意图">
+          <div class="card-head">
+            <div>
+              <div class="card-name"><span class="card-code">S-01</span>左文右图首屏（Hero）</div>
+              <span class="card-en">Hero Split · 最常用首屏</span>
+            </div>
+            <button class="pick-btn" type="button">+ 加入组合</button>
+          </div>
+          <div class="stage style-stage">
+            <span class="stage-badge">复用官网标准首屏</span>
+            <div class="mock-hero">
+              <div class="mh-left">
+                <div class="mh-pill"></div>
+                <div class="mh-h1"></div>
+                <div class="mh-h1 short"></div>
+                <div class="mh-sub"></div>
+                <div class="mh-btns"><div class="mh-btn-p"></div><div class="mh-btn-s"></div></div>
+              </div>
+              <div class="mh-right">
+                <div class="mh-chat-row"><div class="mh-av"></div><div class="mh-bbl"></div></div>
+                <div class="mh-chat-row"><div class="mh-av g"></div><div class="mh-bbl sm"></div></div>
+                <div class="mh-chat-row"><div class="mh-av"></div><div class="mh-bbl"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="meta-row"><strong>适合用在哪：</strong>常规功能页、解决方案页首屏</div>
+            <div class="prompt-box">
+              <div class="prompt-text"><span class="prompt-label">提需求可以这样说</span>「首屏用 S-01 左文右图结构，左文案按钮、右产品界面图」</div>
+              <button class="copy-btn" type="button">复制</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- S-02 -->
+        <article class="card" data-cat="style" data-kind="style" data-code="S-02" data-name="三栏痛点 / 价值卡片" data-en="3-Column Cards" data-keywords="s-02 三栏 痛点 价值 卡片 卖点" data-prompt="问题与价值模块采用 S-02 三栏价值卡片（复用官网标准三栏卡片样式），每张卡片包含图标、短标题和 2 行说明">
+          <div class="card-head">
+            <div>
+              <div class="card-name"><span class="card-code">S-02</span>三栏痛点 / 价值卡片</div>
+              <span class="card-en">3-Column Value Cards</span>
+            </div>
+            <button class="pick-btn" type="button">+ 加入组合</button>
+          </div>
+          <div class="stage style-stage">
+            <span class="stage-badge">复用官网标准三栏卡片</span>
+            <div class="mock-3col">
+              <div class="m3-card"><div class="m3-ico">⚡</div><div class="m3-t"></div><div class="m3-l"></div><div class="m3-l s"></div></div>
+              <div class="m3-card"><div class="m3-ico">🔒</div><div class="m3-t"></div><div class="m3-l"></div><div class="m3-l s"></div></div>
+              <div class="m3-card"><div class="m3-ico">📈</div><div class="m3-t"></div><div class="m3-l"></div><div class="m3-l s"></div></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="meta-row"><strong>适合用在哪：</strong>讲清 3 个核心痛点、产品收益或方案优势</div>
+            <div class="prompt-box">
+              <div class="prompt-text"><span class="prompt-label">提需求可以这样说</span>「用 S-02 三栏价值卡片，浓缩展示 3 个核心卖点」</div>
+              <button class="copy-btn" type="button">复制</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- S-03 -->
+        <article class="card" data-cat="style" data-kind="style" data-code="S-03" data-name="左右交替图文讲解" data-en="Alternating Feature Rows" data-keywords="s-03 左右交替 图文 讲解 功能 机制 步骤" data-prompt="核心功能区采用 S-03 左右交替图文讲解（Z 字排布），分 2～4 块依次讲清产品机制并配脱敏界面图">
+          <div class="card-head">
+            <div>
+              <div class="card-name"><span class="card-code">S-03</span>左右交替图文讲解</div>
+              <span class="card-en">Z-Pattern Feature Rows</span>
+            </div>
+            <button class="pick-btn" type="button">+ 加入组合</button>
+          </div>
+          <div class="stage style-stage">
+            <span class="stage-badge">Z 字交错 · 阅读不疲劳</span>
+            <div class="mock-alt">
+              <div class="ma-row">
+                <div class="ma-txt"><div class="m3-t"></div><div class="m3-l"></div><div class="m3-l s"></div></div>
+                <div class="ma-img">功能图 01</div>
+              </div>
+              <div class="ma-row">
+                <div class="ma-img">功能图 02</div>
+                <div class="ma-txt"><div class="m3-t"></div><div class="m3-l"></div><div class="m3-l s"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="meta-row"><strong>适合用在哪：</strong>分步拆解 2～4 个核心功能与运作机制</div>
+            <div class="prompt-box">
+              <div class="prompt-text"><span class="prompt-label">提需求可以这样说</span>「功能说明用 S-03 左右图文交替排布，一左一右讲清 3 步流程」</div>
+              <button class="copy-btn" type="button">复制</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- S-04 -->
+        <article class="card" data-cat="style" data-kind="style" data-code="S-04" data-name="渠道 / 场景集成网格" data-en="Integration Grid" data-keywords="s-04 渠道 集成 网格 生态 兼容 whatsapp messenger" data-prompt="兼容性与场景区采用 S-04 渠道集成网格，用统一尺寸卡片展示支持的社媒与独立站渠道">
+          <div class="card-head">
+            <div>
+              <div class="card-name"><span class="card-code">S-04</span>渠道 / 场景集成网格</div>
+              <span class="card-en">Channel &amp; Integration Grid</span>
+            </div>
+            <button class="pick-btn" type="button">+ 加入组合</button>
+          </div>
+          <div class="stage style-stage">
+            <span class="stage-badge">多渠道 / 生态矩阵</span>
+            <div class="mock-ch-grid">
+              <div class="mch-cell"><span class="logo-dot" style="background:#22c55e;"></span>WhatsApp</div>
+              <div class="mch-cell"><span class="logo-dot" style="background:#2563eb;"></span>Messenger</div>
+              <div class="mch-cell"><span class="logo-dot" style="background:#ec4899;"></span>Instagram</div>
+              <div class="mch-cell"><span class="logo-dot" style="background:#0ea5e9;"></span>Telegram</div>
+              <div class="mch-cell"><span class="logo-dot" style="background:#10b981;"></span>LINE</div>
+              <div class="mch-cell"><span class="logo-dot" style="background:#111827;"></span>Shopify</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="meta-row"><strong>适合用在哪：</strong>全渠道协同、平台集成、适用行业展示</div>
+            <div class="prompt-box">
+              <div class="prompt-text"><span class="prompt-label">提需求可以这样说</span>「用 S-04 渠道集成网格，展示支持多社媒和独立站打通」</div>
+              <button class="copy-btn" type="button">复制</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- S-05 -->
+        <article class="card" data-cat="style" data-kind="style" data-code="S-05" data-name="数据成果横幅" data-en="Stats Banner" data-keywords="s-05 数据 成果 指标 横幅 背书 转化" data-prompt="效果证据区采用 S-05 数据成果横幅，突出展示 3 组核心业务指标，可搭配数字滚动递增动效">
+          <div class="card-head">
+            <div>
+              <div class="card-name"><span class="card-code">S-05</span>数据成果横幅</div>
+              <span class="card-en">Metrics / Stats Banner</span>
+            </div>
+            <button class="pick-btn" type="button">+ 加入组合</button>
+          </div>
+          <div class="stage style-stage">
+            <span class="stage-badge">强信任背书 · 搭数字递增更佳</span>
+            <div class="mock-stats">
+              <div class="ms-title">已助力全球跨境团队持续提效</div>
+              <div class="ms-row">
+                <div class="ms-item"><div class="ms-num">99.9%</div><div class="ms-lbl">消息送达</div></div>
+                <div class="ms-item"><div class="ms-num">3.5x</div><div class="ms-lbl">首响提速</div></div>
+                <div class="ms-item"><div class="ms-num">12,800+</div><div class="ms-lbl">合作企业</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="meta-row"><strong>适合用在哪：</strong>有真实业务指标时做强信任背书（没数据直接省略）</div>
+            <div class="prompt-box">
+              <div class="prompt-text"><span class="prompt-label">提需求可以这样说</span>「在卖点下方加一条 S-05 数据成果横幅，展示 3 个真实核心数据」</div>
+              <button class="copy-btn" type="button">复制</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- S-06 -->
+        <article class="card" data-cat="style" data-kind="style" data-code="S-06" data-name="底部收口行动卡片" data-en="Bottom CTA Card" data-keywords="s-06 底部 收口 行动 卡片 cta 免费体验 转化" data-prompt="页面底部采用 S-06 收口行动卡片，圆角品牌色渐变底，配强行动主标题和「开始免费体验」主按钮">
+          <div class="card-head">
+            <div>
+              <div class="card-name"><span class="card-code">S-06</span>底部收口行动卡片</div>
+              <span class="card-en">Bottom CTA Card</span>
+            </div>
+            <button class="pick-btn" type="button">+ 加入组合</button>
+          </div>
+          <div class="stage style-stage">
+            <span class="stage-badge">转化收口 · 引导试用/咨询</span>
+            <div class="mock-cta">
+              <div class="mcta-h">准备好让广告流量高效转化为成交了吗？</div>
+              <div class="mcta-p">3 分钟快速接入多渠道，立即体验智能协同工作台</div>
+              <div class="mcta-btns">
+                <span class="mcta-b1">开始免费体验</span>
+                <span class="mcta-b2">预约演示</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="meta-row"><strong>适合用在哪：</strong>页面最底部页脚上方，引导试用、预约或咨询</div>
+            <div class="prompt-box">
+              <div class="prompt-text"><span class="prompt-label">提需求可以这样说</span>「底部加一块 S-06 品牌色收口 CTA 卡片，放免费体验和预约按钮」</div>
+              <button class="copy-btn" type="button">复制</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ① 进场出现类 -->
+    <section class="category-section" data-section="enter">
+      <div class="cat-header">
+        <h2 class="cat-title"><span class="cat-num">1</span>进场出现类（页面打开 / 滚动到该区块时出现）</h2>
+        <span class="cat-desc">点卡片右上角「重播」可反复看入场手感</span>
+      </div>
+      <div class="grid">
+
+        <!-- 1. 淡入上浮 -->
+        <article class="card" data-cat="enter" data-name="淡入上浮" data-en="Fade In Up" data-keywords="淡入上浮 fade in up 首屏 标题 卡片 进场" data-prompt="滚到这屏时，标题和卡片依次淡入上浮（Fade In Up）">
+          <div class="card-head">
+            <div>
+              <div class="card-name">淡入上浮</div>
+              <span class="card-en">Fade In Up</span>
+            </div>
+            <button class="pick-btn" type="button">+ 加入组合</button>
+          </div>
+          <div class="stage">
+            <span class="stage-badge">进场演示</span>
+            <button class="stage-action" type="button" data-replay="fade">↻ 重播</button>
+            <div class="demo-fade-box anim-fade-up" id="demoFade">
+              <span class="df-tag">最百搭 · 最显高级</span>
+              <div class="df-h">多渠道客户消息一站式聚合</div>
+              <div class="df-p">从透明慢慢变清晰，同时向上轻滑落位。</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="meta-row"><strong>适合用在哪：</strong>首屏文字、各模块标题与卡片</div>
+            <div class="prompt-box">
+              <div class="prompt-text"><span class="prompt-label">提需求可以这样说</span>「滚到这屏时，标题和卡片依次淡入上浮」</div>
+              <button class="copy-btn" type="button">复制</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. 错峰依次出现 -->
+        <article class="card" data-cat="enter" data-name="错峰依次出现" data-en="Stagger" data-keywords="错峰依次出现 stagger 交错入场 三栏 卖点 卡片 流程 案例" data-prompt="三张卡片做错峰依次入场（Stagger），间隔约 0.1 秒一张接一张出现">
+          <div class="card-head">
+            <div>
+              <div class="card-name">错峰依次出现</div>
+              <span class="card-en">Stagger</span>
+            </div>
+            <button class="pick-btn" type="button">+ 加入组合</button>
+          </div>
+          <div class="stage">
+            <span class="stage-badge">错峰节奏</span>
+            <button class="stage-action" type="button" data-replay="stagger">↻ 重播</button>
+            <div class="demo-stagger-grid" id="demoStagger">
+              <div class="stagger-item anim-stagger-1"><div class="si-ico">1</div><div class="si-t">多号聚合</div></div>
+              <div class="stagger-item anim-stagger-2"><div class="si-ico">2</div><div class="si-t">智能分配</div></div>
+              <div class="stagger-item anim-stagger-3"><div class="si-ico">3</div><div class="si-t">云端留存</div></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="meta-row"><strong>适合用在哪：</strong>三栏卖点卡、步骤流程、客户案例</div>
+            <div class="prompt-box">
+              <div class="prompt-text"><span class="prompt-label">提需求可以这样说</span>「三张卡片做错峰入场，一张接一张出现」</div>
+              <button class="copy-btn" type="button">复制</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. 缩放弹入 -->
+        <article class="card" data-cat="enter" data-name="缩放弹入" data-en="Scale / Zoom In" data-keywords="缩放弹入 scale zoom in 弹窗 截图 徽章 强调" data-prompt="弹窗或重点数据徽章打开时做轻缩放弹入（Scale / Zoom In）">
+          <div class="card-head">
+            <div>
+              <div class="card-name">缩放弹入</div>
+              <span class="card-en">Scale / Zoom In</span>
+            </div>
+            <button class="pick-btn" type="button">+ 加入组合</button>
+          </div>
+          <div class="stage">
+            <span class="stage-badge">轻弹落位</span>
+            <button class="stage-action" type="button" data-replay="zoom">↻ 重播</button>
+            <div class="demo-zoom-modal anim-zoom-in" id="demoZoom">
+              <div class="zm-val">+38%</div>
+              <div class="zm-sub">广告点击后的首响转化提升</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="meta-row"><strong>适合用在哪：</strong>核心产品截图、弹窗、徽章标签</div>
+            <div class="prompt-box">
+              <div class="prompt-text"><span class="prompt-label">提需求可以这样说</span>「弹窗或重点数据徽章打开时轻缩放弹入」</div>
+              <button class="copy-btn" type="button">复制</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. 打字机 / 逐词切换 -->
+        <article class="card" data-cat="enter" data-name="打字机 / 逐词切换" data-en="Typewriter / Text Rotate" data-keywords="打字机 逐词切换 typewriter text rotate 首屏 标题 轮换 渠道" data-prompt="首屏标题里的渠道名做上下轮换或打字机逐字切换（Text Rotate / Typewriter）">
+          <div class="card-head">
+            <div>
+              <div class="card-name">打字机 / 逐词切换</div>
+              <span class="card-en">Typewriter / Text Rotate</span>
+            </div>
+            <button class="pick-btn" type="button">+ 加入组合</button>
+          </div>
+          <div class="stage">
+            <span class="stage-badge" id="textModeBadge">当前：上下轮换</span>
+            <button class="stage-action" type="button" id="toggleTextMode">切到打字机</button>
+            <div class="demo-text-stage">
+              <div class="demo-text-line">
+                <span>轻松聚合</span>
+                <span class="rotate-slot">
+                  <span class="rotate-word" id="rotateWord">WhatsApp</span>
+                  <span class="type-cursor" id="typeCursor" style="display:none;"></span>
+                </span>
+                <span>客户</span>
+              </div>
+              <div class="demo-text-sub">自动轮播展示多个渠道 / 业务场景</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="meta-row"><strong>适合用在哪：</strong>首屏主标题强调多场景、多渠道</div>
+            <div class="prompt-box">
+              <div class="prompt-text"><span class="prompt-label">提需求可以这样说</span>「首屏标题里的渠道名做上下轮换」</div>
+              <button class="copy-btn" type="button">复制</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ② 鼠标悬停与点击反馈类 -->
+    <section class="category-section" data-section="hover">
+      <div class="cat-header">
+        <h2 class="cat-title"><span class="cat-num">2</span>鼠标悬停与点击反馈类（桌面端交互手感）</h2>
+        <span class="cat-desc">把鼠标移到演示区卡片上，或直接点击 Tab / FAQ 亲身体验</span>
+      </div>
+      <div class="grid">
+
+        <!-- 5. 悬停微浮 + 投影 -->
+        <article class="card" data-cat="hover" data-name="悬停微浮 + 投影" data-en="Hover Lift" data-keywords="悬停微浮 投影 hover lift 卡片 方案 案例 卖点" data-prompt="鼠标放卡片上轻微上浮并加柔和阴影（Hover Lift）">
+          <div class="card-head">
+            <div>
+              <div class="card-name">悬停微浮 + 投影</div>
+              <span class="card-en">Hover Lift</span>
+            </div>
+            <button class="pick-btn" type="button">+ 加入组合</button>
+          </div>
+          <div class="stage">
+            <span class="stage-badge">鼠标移上来体验</span>
+            <button class="stage-action" type="button" data-pulse-demo="demoLift">模拟一次</button>
+            <div class="demo-lift-card" id="demoLift">
+              <div style="font-size:13.5px;font-weight:700;margin-bottom:4px;">AI 智能客服回复</div>
+              <div style="font-size:11.5px;color:#64748b;">鼠标移上去，卡片轻轻抬起并浮出柔和阴影，反馈明确不突兀。</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="meta-row"><strong>适合用在哪：</strong>卖点卡片、方案卡片、案例卡</div>
+            <div class="prompt-box">
+              <div class="prompt-text"><span class="prompt-label">提需求可以这样说</span>「鼠标放卡片上轻微上浮并加柔和阴影」</div>
+              <button class="copy-btn" type="button">复制</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. 悬停边框发光 / 扫光 -->
+        <article class="card" data-cat="hover" data-name="悬停边框发光 / 扫光" data-en="Border Glow / Shimmer" data-keywords="悬停边框发光 扫光 border glow shimmer 主按钮 cta 套餐 卡片" data-prompt="主按钮加轻微扫光效果（Shimmer），卡片悬停亮起品牌色边框光（Border Glow）">
+          <div class="card-head">
+            <div>
+              <div class="card-name">悬停边框发光 / 扫光</div>
+              <span class="card-en">Border Glow / Shimmer</span>
+            </div>
+            <button class="pick-btn" type="button">+ 加入组合</button>
+          </div>
+          <div class="stage">
+            <span class="stage-badge">悬停按钮或卡片</span>
+            <button class="stage-action" type="button" data-pulse-demo="demoGlow">模拟一次</button>
+            <div class="demo-glow-wrap">
+              <button class="shimmer-btn" id="demoShimmerBtn" type="button">开始免费体验 →</button>
+              <div class="glow-card" id="demoGlowCard">企业版方案 · 悬停亮起品牌色边框光</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="meta-row"><strong>适合用在哪：</strong>主 CTA 按钮、高价值套餐卡</div>
+            <div class="prompt-box">
+              <div class="prompt-text"><span class="prompt-label">提需求可以这样说</span>「主按钮加轻微扫光，卡片悬停亮品牌色边框」</div>
+              <button class="copy-btn" type="button">复制</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. 图片轻缩放 -->
+        <article class="card" data-cat="hover" data-name="图片轻缩放" data-en="Image Zoom on Hover" data-keywords="图片轻缩放 image zoom hover 博客 案例 封面图" data-prompt="鼠标移到案例/博客卡片上时，封面图在框内缓慢放大一点（Image Zoom on Hover）">
+          <div class="card-head">
+            <div>
+              <div class="card-name">图片轻缩放</div>
+              <span class="card-en">Image Zoom on Hover</span>
+            </div>
+            <button class="pick-btn" type="button">+ 加入组合</button>
+          </div>
+          <div class="stage">
+            <span class="stage-badge">鼠标移到图卡上</span>
+            <button class="stage-action" type="button" data-pulse-demo="demoImgZoom">模拟一次</button>
+            <div class="demo-img-card" id="demoImgZoom">
+              <div class="demo-img-box">
+                <div class="demo-img-art">
+                  <div class="mock-ui-win">
+                    <div class="mock-bar b1"></div>
+                    <div class="mock-bar b2"></div>
+                    <div class="mock-bar b3"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="demo-img-caption">
+                <span>跨境独立站提效案例</span>
+                <span style="color:#2563eb;font-size:11px;">查看 →</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="meta-row"><strong>适合用在哪：</strong>博客卡片、案例封面图</div>
+            <div class="prompt-box">
+              <div class="prompt-text"><span class="prompt-label">提需求可以这样说</span>「鼠标移到卡片上，封面图在框内缓慢放大」</div>
+              <button class="copy-btn" type="button">复制</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8. 平滑折叠 / 手风琴 -->
+        <article class="card" data-cat="hover" data-name="平滑折叠 / 手风琴" data-en="Accordion" data-keywords="平滑折叠 手风琴 accordion faq 常见问题 展开 收起" data-prompt="FAQ 常见问题展开和收起做平滑过渡（Accordion），不要生硬闪现">
+          <div class="card-head">
+            <div>
+              <div class="card-name">平滑折叠 / 手风琴</div>
+              <span class="card-en">Accordion</span>
+            </div>
+            <button class="pick-btn" type="button">+ 加入组合</button>
+          </div>
+          <div class="stage">
+            <span class="stage-badge">直接点问题展开</span>
+            <div class="demo-acc" id="demoAcc">
+              <div class="acc-item open">
+                <button class="acc-btn" type="button"><span>支持扫码还是官方 API 接入？</span><span class="acc-arrow">▼</span></button>
+                <div class="acc-panel"><div class="acc-inner"><p>两种方式均支持，可按团队规模自由混用。</p></div></div>
+              </div>
+              <div class="acc-item">
+                <button class="acc-btn" type="button"><span>多个客服能同时管理一个号吗？</span><span class="acc-arrow">▼</span></button>
+                <div class="acc-panel"><div class="acc-inner"><p>可以，会话智能分配不串号，记录云端留存。</p></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="meta-row"><strong>适合用在哪：</strong>FAQ 常见问题、功能明细切换</div>
+            <div class="prompt-box">
+              <div class="prompt-text"><span class="prompt-label">提需求可以这样说</span>「FAQ 展开收起做平滑过渡，不要生硬闪现」</div>
+              <button class="copy-btn" type="button">复制</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 9. 标签页滑块切换 -->
+        <article class="card" data-cat="hover" data-name="标签页滑块切换" data-en="Tab Indicator Slide" data-keywords="标签页滑块切换 tab indicator slide 切换 多场景 演示" data-prompt="Tab 切换时高亮滑块平滑移动，下方配图淡入淡出切换（Tab Indicator Slide）">
+          <div class="card-head">
+            <div>
+              <div class="card-name">标签页滑块切换</div>
+              <span class="card-en">Tab Indicator Slide</span>
+            </div>
+            <button class="pick-btn" type="button">+ 加入组合</button>
+          </div>
+          <div class="stage">
+            <span class="stage-badge">点击切换 Tab</span>
+            <div class="demo-tabs-wrap">
+              <div class="demo-tab-bar" id="demoTabBar">
+                <div class="demo-tab-slider" id="demoTabSlider"></div>
+                <button class="demo-tab-btn active" type="button" data-idx="0">多号聚合</button>
+                <button class="demo-tab-btn" type="button" data-idx="1">自动分配</button>
+                <button class="demo-tab-btn" type="button" data-idx="2">数据复盘</button>
+              </div>
+              <div class="demo-tab-content" id="demoTabContent">
+                <div class="tab-dot-icon" id="tabIcon">聚</div>
+                <div id="tabText">一个工作台统一收发 WhatsApp / IG / Messenger 消息。</div>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="meta-row"><strong>适合用在哪：</strong>多场景、多功能演示区</div>
+            <div class="prompt-box">
+              <div class="prompt-text"><span class="prompt-label">提需求可以这样说</span>「Tab 切换时高亮滑块平滑移动，配图淡入淡出」</div>
+              <button class="copy-btn" type="button">复制</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ③ 滚动联动类 -->
+    <section class="category-section" data-section="scroll">
+      <div class="cat-header">
+        <h2 class="cat-title"><span class="cat-num">3</span>滚动联动类（随着访客上下滚动触发）</h2>
+        <span class="cat-desc">可直接在演示框内上下滚动 / 拖动滑块，或点「自动演示」</span>
+      </div>
+      <div class="grid">
+
+        <!-- 10. 吸附固定 + 切换 -->
+        <article class="card" data-cat="scroll" data-name="吸附固定 + 切换" data-en="Sticky Scroll" data-keywords="吸附固定 切换 sticky scroll 滚动 分步 讲解 左文右图" data-prompt="做成左文右图滚动吸附（Sticky Scroll），左侧每滚到一步右侧配图同步切换">
+          <div class="card-head">
+            <div>
+              <div class="card-name">吸附固定 + 切换</div>
+              <span class="card-en">Sticky Scroll</span>
+            </div>
+            <button class="pick-btn" type="button">+ 加入组合</button>
+          </div>
+          <div class="stage">
+            <span class="stage-badge">滚左侧或点步骤</span>
+            <button class="stage-action" type="button" id="autoStickyBtn">▶ 自动演示</button>
+            <div class="demo-sticky-box">
+              <div class="sticky-left" id="stickyLeft">
+                <div class="sticky-step active" data-step="0">① 接入多渠道账号</div>
+                <div class="sticky-step" data-step="1">② 自动识别意图分流</div>
+                <div class="sticky-step" data-step="2">③ 沉淀线索促进成交</div>
+              </div>
+              <div class="sticky-right">
+                <div class="sticky-screen" id="stickyScreen" style="background:linear-gradient(135deg,#2563eb,#3b82f6);">
+                  <div>画面 ①</div>
+                  <div style="font-size:10.5px;font-weight:400;opacity:.9;margin-top:3px;">右侧固定，随步骤切图</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="meta-row"><strong>适合用在哪：</strong>核心功能分步讲解</div>
+            <div class="prompt-box">
+              <div class="prompt-text"><span class="prompt-label">提需求可以这样说</span>「做成左文右图滚动吸附，左侧每滚到一步右侧切图」</div>
+              <button class="copy-btn" type="button">复制</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 11. 视差滚动 -->
+        <article class="card" data-cat="scroll" data-name="视差滚动" data-en="Parallax" data-keywords="视差滚动 parallax 层次感 背景 装饰 首屏 活动页" data-prompt="首屏背景光晕或悬浮标签加轻微视差滚动（Parallax），不要晃眼">
+          <div class="card-head">
+            <div>
+              <div class="card-name">视差滚动</div>
+              <span class="card-en">Parallax</span>
+            </div>
+            <button class="pick-btn" type="button">+ 加入组合</button>
+          </div>
+          <div class="stage">
+            <span class="stage-badge">拖动滑块模拟滚动</span>
+            <button class="stage-action" type="button" id="autoParallaxBtn">▶ 自动演示</button>
+            <div class="demo-parallax-box" id="parallaxBox">
+              <div class="px-bg-orb" id="pxOrb"></div>
+              <div class="px-mid-tag" id="pxTag">中景标签 · 较快</div>
+              <div class="px-front-card" id="pxFront">前景主卡片 · 慢速稳重</div>
+              <input class="px-slider" id="pxSlider" type="range" min="-100" max="100" value="0" aria-label="模拟视差滚动" />
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="meta-row"><strong>适合用在哪：</strong>首屏装饰元素、活动专题页</div>
+            <div class="prompt-box">
+              <div class="prompt-text"><span class="prompt-label">提需求可以这样说</span>「首屏背景光晕或悬浮标签加轻微视差，不要晃眼」</div>
+              <button class="copy-btn" type="button">复制</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 12. 数字滚动递增 -->
+        <article class="card" data-cat="scroll" data-name="数字滚动递增" data-en="Count Up" data-keywords="数字滚动递增 count up 数据 指标 成果 客户数" data-prompt="滚到数据区时，3 个核心指标数字做 1 秒内滚动递增动画（Count Up）">
+          <div class="card-head">
+            <div>
+              <div class="card-name">数字滚动递增</div>
+              <span class="card-en">Count Up</span>
+            </div>
+            <button class="pick-btn" type="button">+ 加入组合</button>
+          </div>
+          <div class="stage">
+            <span class="stage-badge">1 秒滚到目标值</span>
+            <button class="stage-action" type="button" id="replayCountBtn">↻ 重播递增</button>
+            <div class="demo-count-grid">
+              <div class="count-card">
+                <div class="count-num" data-target="99.9" data-decimals="1" data-suffix="%">99.9%</div>
+                <div class="count-lbl">系统稳定率</div>
+              </div>
+              <div class="count-card">
+                <div class="count-num" data-target="12800" data-decimals="0" data-suffix="+">12,800+</div>
+                <div class="count-lbl">服务企业</div>
+              </div>
+              <div class="count-card">
+                <div class="count-num" data-target="3.5" data-decimals="1" data-suffix="x">3.5x</div>
+                <div class="count-lbl">响应提速</div>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="meta-row"><strong>适合用在哪：</strong>成果数据、客户数、提速指标</div>
+            <div class="prompt-box">
+              <div class="prompt-text"><span class="prompt-label">提需求可以这样说</span>「滚到数据区时，3 个核心数字做 1 秒内递增动画」</div>
+              <button class="copy-btn" type="button">复制</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ④ 循环展示类 -->
+    <section class="category-section" data-section="loop">
+      <div class="cat-header">
+        <h2 class="cat-title"><span class="cat-num">4</span>循环展示类（无需操作也会持续缓慢运动）</h2>
+        <span class="cat-desc">注意克制幅度，避免长时间看觉得晃眼</span>
+      </div>
+      <div class="grid">
+
+        <!-- 13. 无缝跑马灯 -->
+        <article class="card" data-cat="loop" data-name="无缝跑马灯" data-en="Marquee" data-keywords="无缝跑马灯 marquee logo 墙 客户 渠道 滚动 暂停" data-prompt="客户 Logo 墙做成无缝横向滚动跑马灯（Marquee），鼠标悬停时自动暂停">
+          <div class="card-head">
+            <div>
+              <div class="card-name">无缝跑马灯</div>
+              <span class="card-en">Marquee</span>
+            </div>
+            <button class="pick-btn" type="button">+ 加入组合</button>
+          </div>
+          <div class="stage">
+            <span class="stage-badge">鼠标移上去自动暂停</span>
+            <div class="demo-marquee-wrap">
+              <div class="marquee-track">
+                <span class="logo-chip"><span class="logo-dot" style="background:#22c55e;"></span>WhatsApp</span>
+                <span class="logo-chip"><span class="logo-dot" style="background:#2563eb;"></span>Messenger</span>
+                <span class="logo-chip"><span class="logo-dot" style="background:#ec4899;"></span>Instagram</span>
+                <span class="logo-chip"><span class="logo-dot" style="background:#0ea5e9;"></span>Telegram</span>
+                <span class="logo-chip"><span class="logo-dot" style="background:#10b981;"></span>LINE</span>
+                <span class="logo-chip"><span class="logo-dot" style="background:#111827;"></span>TikTok</span>
+                <span class="logo-chip"><span class="logo-dot" style="background:#22c55e;"></span>WhatsApp</span>
+                <span class="logo-chip"><span class="logo-dot" style="background:#2563eb;"></span>Messenger</span>
+                <span class="logo-chip"><span class="logo-dot" style="background:#ec4899;"></span>Instagram</span>
+                <span class="logo-chip"><span class="logo-dot" style="background:#0ea5e9;"></span>Telegram</span>
+                <span class="logo-chip"><span class="logo-dot" style="background:#10b981;"></span>LINE</span>
+                <span class="logo-chip"><span class="logo-dot" style="background:#111827;"></span>TikTok</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="meta-row"><strong>适合用在哪：</strong>合作客户 Logo 墙、渠道图标条</div>
+            <div class="prompt-box">
+              <div class="prompt-text"><span class="prompt-label">提需求可以这样说</span>「客户 Logo 墙做成无缝横向滚动，鼠标悬停暂停」</div>
+              <button class="copy-btn" type="button">复制</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 14. 轻呼吸 / 轻悬浮 -->
+        <article class="card" data-cat="loop" data-name="轻呼吸 / 轻悬浮" data-en="Float / Pulse" data-keywords="轻呼吸 轻悬浮 float pulse 在线 状态 气泡 首屏 装饰" data-prompt="首屏在线状态点加轻呼吸脉动（Pulse），周围消息气泡做轻微缓慢悬浮（Float），幅度克制">
+          <div class="card-head">
+            <div>
+              <div class="card-name">轻呼吸 / 轻悬浮</div>
+              <span class="card-en">Float / Pulse</span>
+            </div>
+            <button class="pick-btn" type="button">+ 加入组合</button>
+          </div>
+          <div class="stage">
+            <span class="stage-badge">克制缓慢循环</span>
+            <div class="demo-float-scene">
+              <div class="online-pill">
+                <span class="pulse-wrap">
+                  <span class="pulse-ring"></span>
+                  <span class="pulse-core"></span>
+                </span>
+                <span>7×24 在线</span>
+              </div>
+              <div class="float-bubble">💬 新客户咨询 +1</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="meta-row"><strong>适合用在哪：</strong>在线状态点、首屏漂浮气泡</div>
+            <div class="prompt-box">
+              <div class="prompt-text"><span class="prompt-label">提需求可以这样说</span>「首屏周围的消息气泡做轻微缓慢悬浮，幅度克制」</div>
+              <button class="copy-btn" type="button">复制</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <div class="empty-state" id="emptyState">没有找到匹配的动效，换个关键词试试（比如：卡片、首屏、FAQ、跑马灯）</div>
+
+    <div class="tip-banner">
+      <span>💡</span>
+      <div>
+        <strong>选节奏小口诀：</strong>ToB 官网动效讲究「克制、利落」——大部分交互时长控制在 <strong>0.2～0.5 秒</strong> 最舒服；一个页面挑 <strong>1～2 个重点区块</strong> 做吸睛动效就够了，全页乱飞反而显花哨，手机端记得让 Codex 自动简化。
+      </div>
+    </div>
+  </main>
+
+  <!-- Floating combo bar -->
+  <div class="combo-bar" id="comboBar">
+    <div class="combo-left">
+      <div class="combo-title">
+        <span>已选 <span id="comboCount">0</span> 个动效</span>
+        <span class="combo-warn" id="comboWarn" style="display:none;">（建议单页控制在 1～3 个以内，更显克制）</span>
+      </div>
+      <div class="combo-tags" id="comboTags"></div>
+    </div>
+    <div class="combo-actions">
+      <button class="btn-ghost" type="button" id="clearComboBtn">清空</button>
+      <button class="btn-primary" type="button" id="copyComboBtn">一键复制给 Codex 话术</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">已复制</div>
+
+  <script>
+    (function () {
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2100);
+      }
+
+      async function copyText(text, successMsg) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(successMsg || '已复制到剪贴板');
+        } catch (e) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(successMsg || '已复制到剪贴板');
+        }
+      }
+
+      // 1. Speed selector
+      document.querySelectorAll('.speed-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.documentElement.style.setProperty('--dur', btn.dataset.speed);
+          replayEntrance('fade');
+          replayEntrance('stagger');
+          replayEntrance('zoom');
+          showToast('已切换全局动效时长为 ' + btn.textContent);
+        });
+      });
+
+      // 2. Category filter & search
+      let activeCat = 'all';
+      const searchInput = document.getElementById('searchInput');
+      const cards = Array.from(document.querySelectorAll('.card'));
+      const sections = Array.from(document.querySelectorAll('.category-section'));
+      const emptyState = document.getElementById('emptyState');
+
+      function applyFilter() {
+        const kw = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+          const catMatch = activeCat === 'all' || card.dataset.cat === activeCat;
+          const kwMatch = !kw || (card.dataset.keywords + ' ' + card.dataset.name + ' ' + card.dataset.en).toLowerCase().includes(kw);
+          const show = catMatch && kwMatch;
+          card.classList.toggle('hidden', !show);
+          if (show) visibleCount++;
+        });
+
+        sections.forEach(sec => {
+          const hasVisible = sec.querySelectorAll('.card:not(.hidden)').length > 0;
+          sec.classList.toggle('hidden', !hasVisible);
+        });
+
+        emptyState.classList.toggle('show', visibleCount === 0);
+      }
+
+      document.querySelectorAll('.filter-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          activeCat = tab.dataset.cat;
+          applyFilter();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilter);
+
+      // 3. Entrance replays
+      function replayEntrance(type) {
+        if (type === 'fade') {
+          const el = document.getElementById('demoFade');
+          el.classList.remove('anim-fade-up');
+          void el.offsetWidth;
+          el.classList.add('anim-fade-up');
+        } else if (type === 'stagger') {
+          const items = document.querySelectorAll('#demoStagger .stagger-item');
+          items.forEach((el, i) => {
+            el.classList.remove('anim-stagger-' + (i + 1));
+            void el.offsetWidth;
+            el.classList.add('anim-stagger-' + (i + 1));
+          });
+        } else if (type === 'zoom') {
+          const el = document.getElementById('demoZoom');
+          el.classList.remove('anim-zoom-in');
+          void el.offsetWidth;
+          el.classList.add('anim-zoom-in');
+        }
+      }
+
+      document.querySelectorAll('[data-replay]').forEach(btn => {
+        btn.addEventListener('click', () => replayEntrance(btn.dataset.replay));
+      });
+
+      // 4. Text rotate & Typewriter demo
+      const words = ['WhatsApp', 'Messenger', 'Instagram', 'LINE'];
+      const rotateWord = document.getElementById('rotateWord');
+      const typeCursor = document.getElementById('typeCursor');
+      const toggleTextMode = document.getElementById('toggleTextMode');
+      const textModeBadge = document.getElementById('textModeBadge');
+      let textMode = 'rotate';
+      let wordIdx = 0;
+      let textTimer = null;
+
+      function startRotateLoop() {
+        clearInterval(textTimer);
+        clearTimeout(textTimer);
+        typeCursor.style.display = 'none';
+        rotateWord.textContent = words[wordIdx];
+        textTimer = setInterval(() => {
+          rotateWord.classList.add('out');
+          setTimeout(() => {
+            wordIdx = (wordIdx + 1) % words.length;
+            rotateWord.textContent = words[wordIdx];
+            rotateWord.classList.remove('out');
+            rotateWord.classList.add('pre');
+            void rotateWord.offsetWidth;
+            rotateWord.classList.remove('pre');
+          }, 260);
+        }, 2000);
+      }
+
+      function startTypewriterLoop() {
+        clearInterval(textTimer);
+        clearTimeout(textTimer);
+        typeCursor.style.display = 'inline-block';
+        let charIdx = 0;
+        let deleting = false;
+
+        function tick() {
+          if (textMode !== 'type') return;
+          const current = words[wordIdx];
+          if (!deleting) {
+            charIdx++;
+            rotateWord.textContent = current.slice(0, charIdx);
+            if (charIdx === current.length) {
+              deleting = true;
+              textTimer = setTimeout(tick, 1200);
+              return;
+            }
+            textTimer = setTimeout(tick, 95);
+          } else {
+            charIdx--;
+            rotateWord.textContent = current.slice(0, charIdx);
+            if (charIdx === 0) {
+              deleting = false;
+              wordIdx = (wordIdx + 1) % words.length;
+              textTimer = setTimeout(tick, 280);
+              return;
+            }
+            textTimer = setTimeout(tick, 55);
+          }
+        }
+        rotateWord.textContent = '';
+        tick();
+      }
+
+      toggleTextMode.addEventListener('click', () => {
+        if (textMode === 'rotate') {
+          textMode = 'type';
+          toggleTextMode.textContent = '切到上下轮换';
+          textModeBadge.textContent = '当前：打字机';
+          startTypewriterLoop();
+        } else {
+          textMode = 'rotate';
+          toggleTextMode.textContent = '切到打字机';
+          textModeBadge.textContent = '当前：上下轮换';
+          startRotateLoop();
+        }
+      });
+      startRotateLoop();
+
+      // 5-7. Hover simulation buttons (helpful on mobile or quick preview)
+      document.querySelectorAll('[data-pulse-demo]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.pulseDemo;
+          if (target === 'demoGlow') {
+            const b = document.getElementById('demoShimmerBtn');
+            const c = document.getElementById('demoGlowCard');
+            b.classList.add('is-demo');
+            c.classList.add('is-demo');
+            setTimeout(() => { b.classList.remove('is-demo'); c.classList.remove('is-demo'); }, 950);
+          } else {
+            const el = document.getElementById(target);
+            el.classList.add('is-demo');
+            setTimeout(() => el.classList.remove('is-demo'), 950);
+          }
+        });
+      });
+
+      // 8. Accordion demo
+      const accItems = document.querySelectorAll('#demoAcc .acc-item');
+      accItems.forEach(item => {
+        item.querySelector('.acc-btn').addEventListener('click', () => {
+          const wasOpen = item.classList.contains('open');
+          accItems.forEach(i => i.classList.remove('open'));
+          if (!wasOpen) item.classList.add('open');
+        });
+      });
+
+      // 9. Tab Indicator Slide demo
+      const tabData = [
+        { icon: '聚', text: '一个工作台统一收发 WhatsApp / IG / Messenger 消息。' },
+        { icon: '分', text: '按语言、国家或客服在线状态自动分配新进对话。' },
+        { icon: '数', text: '实时统计首响时长、客服接待量与广告线索转化率。' }
+      ];
+      const tabBtns = document.querySelectorAll('#demoTabBar .demo-tab-btn');
+      const tabSlider = document.getElementById('demoTabSlider');
+      const tabContent = document.getElementById('demoTabContent');
+      const tabIcon = document.getElementById('tabIcon');
+      const tabText = document.getElementById('tabText');
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.idx);
+          tabBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          tabSlider.style.transform = `translateX(${idx * 100}%)`;
+          tabContent.classList.add('fade-out');
+          setTimeout(() => {
+            tabIcon.textContent = tabData[idx].icon;
+            tabText.textContent = tabData[idx].text;
+            tabContent.classList.remove('fade-out');
+          }, 140);
+        });
+      });
+
+      // 10. Sticky Scroll demo
+      const stickyLeft = document.getElementById('stickyLeft');
+      const stickySteps = Array.from(stickyLeft.querySelectorAll('.sticky-step'));
+      const stickyScreen = document.getElementById('stickyScreen');
+      const stickyThemes = [
+        { bg: 'linear-gradient(135deg,#2563eb,#3b82f6)', title: '画面 ① 多渠道聚合', sub: '扫码或 API 快速接入' },
+        { bg: 'linear-gradient(135deg,#0f766e,#10b981)', title: '画面 ② 智能分流', sub: 'AI 自动识别意图分配' },
+        { bg: 'linear-gradient(135deg,#7c3aed,#6366f1)', title: '画面 ③ 留资成交', sub: '标签沉淀 + 跟进提醒' }
+      ];
+
+      function setStickyStep(idx) {
+        stickySteps.forEach((s, i) => s.classList.toggle('active', i === idx));
+        const theme = stickyThemes[idx];
+        stickyScreen.style.background = theme.bg;
+        stickyScreen.innerHTML = `<div>${theme.title}</div><div style="font-size:10.5px;font-weight:400;opacity:.92;margin-top:3px;">${theme.sub}</div>`;
+      }
+
+      stickySteps.forEach((step, idx) => {
+        step.addEventListener('click', () => {
+          setStickyStep(idx);
+          step.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        });
+      });
+
+      stickyLeft.addEventListener('scroll', () => {
+        const max = stickyLeft.scrollHeight - stickyLeft.clientHeight;
+        if (max <= 0) return;
+        const ratio = stickyLeft.scrollTop / max;
+        const idx = ratio < 0.34 ? 0 : ratio < 0.72 ? 1 : 2;
+        setStickyStep(idx);
+      });
+
+      document.getElementById('autoStickyBtn').addEventListener('click', () => {
+        let step = 0;
+        setStickyStep(0);
+        stickyLeft.scrollTop = 0;
+        const t = setInterval(() => {
+          step++;
+          if (step > 2) { clearInterval(t); return; }
+          setStickyStep(step);
+          stickyLeft.scrollTop = step * 48;
+        }, 750);
+      });
+
+      // 11. Parallax demo
+      const pxSlider = document.getElementById('pxSlider');
+      const pxOrb = document.getElementById('pxOrb');
+      const pxTag = document.getElementById('pxTag');
+      const pxFront = document.getElementById('pxFront');
+
+      function updateParallax(val) {
+        const v = Number(val);
+        pxOrb.style.transform = `translate(${v * 0.38}px, ${v * 0.14}px)`;
+        pxTag.style.transform = `translate(${-v * 0.28}px, ${-v * 0.08}px)`;
+        pxFront.style.transform = `translate(${v * 0.12}px, 0px)`;
+      }
+
+      pxSlider.addEventListener('input', e => updateParallax(e.target.value));
+
+      let pxAnimFrame = null;
+      document.getElementById('autoParallaxBtn').addEventListener('click', () => {
+        cancelAnimationFrame(pxAnimFrame);
+        const start = performance.now();
+        const total = 1600;
+        function frame(now) {
+          const p = Math.min(1, (now - start) / total);
+          const v = Math.round(Math.sin(p * Math.PI * 2) * 90);
+          pxSlider.value = v;
+          updateParallax(v);
+          if (p < 1) pxAnimFrame = requestAnimationFrame(frame);
+        }
+        pxAnimFrame = requestAnimationFrame(frame);
+      });
+
+      // 12. Count Up demo
+      function runCountUp() {
+        document.querySelectorAll('.count-num').forEach(el => {
+          const target = parseFloat(el.dataset.target);
+          const decimals = parseInt(el.dataset.decimals, 10);
+          const suffix = el.dataset.suffix || '';
+          const duration = 1000;
+          const start = performance.now();
+
+          function step(now) {
+            const p = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - p, 3);
+            const val = target * eased;
+            const formatted = decimals > 0
+              ? val.toFixed(decimals)
+              : Math.round(val).toLocaleString('en-US');
+            el.textContent = formatted + suffix;
+            if (p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+      }
+
+      document.getElementById('replayCountBtn').addEventListener('click', runCountUp);
+
+      // Auto-trigger count-up when scrolled into view once
+      const countSection = document.getElementById('replayCountBtn');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(entries => {
+          if (entries[0].isIntersecting) {
+            runCountUp();
+            io.disconnect();
+          }
+        }, { threshold: 0.4 });
+        io.observe(countSection);
+      }
+
+      // 13. Single copy buttons
+      cards.forEach(card => {
+        const copyBtn = card.querySelector('.copy-btn');
+        copyBtn.addEventListener('click', () => {
+          copyText(card.dataset.prompt, `已复制「${card.dataset.name}」话术`);
+        });
+      });
+
+      // 14. Multi-select combo builder
+      const selectedCards = new Set();
+      const comboBar = document.getElementById('comboBar');
+      const comboCount = document.getElementById('comboCount');
+      const comboWarn = document.getElementById('comboWarn');
+      const comboTags = document.getElementById('comboTags');
+
+      function renderCombo() {
+        const list = Array.from(selectedCards);
+        const motionCount = list.filter(c => c.dataset.kind !== 'style').length;
+        comboCount.textContent = list.length;
+        comboWarn.style.display = motionCount > 3 ? 'inline' : 'none';
+        comboTags.innerHTML = list.map(c => {
+          const prefix = c.dataset.code ? `${c.dataset.code} ` : '';
+          return `<span class="combo-tag">${prefix}${c.dataset.name}</span>`;
+        }).join('');
+        comboBar.classList.toggle('show', list.length > 0);
+      }
+
+      cards.forEach(card => {
+        const pickBtn = card.querySelector('.pick-btn');
+        pickBtn.addEventListener('click', () => {
+          if (selectedCards.has(card)) {
+            selectedCards.delete(card);
+            card.classList.remove('selected');
+            pickBtn.textContent = '+ 加入组合';
+          } else {
+            selectedCards.add(card);
+            card.classList.add('selected');
+            pickBtn.textContent = '✓ 已选中';
+          }
+          renderCombo();
+        });
+      });
+
+      document.getElementById('clearComboBtn').addEventListener('click', () => {
+        selectedCards.forEach(card => {
+          card.classList.remove('selected');
+          card.querySelector('.pick-btn').textContent = '+ 加入组合';
+        });
+        selectedCards.clear();
+        renderCombo();
+      });
+
+      document.getElementById('copyComboBtn').addEventListener('click', () => {
+        const list = Array.from(selectedCards);
+        if (!list.length) return;
+        const styles = list.filter(c => c.dataset.kind === 'style');
+        const motions = list.filter(c => c.dataset.kind !== 'style');
+        const parts = ['我想为【页面链接或页面名称】配置以下版式与动效：'];
+        if (styles.length) {
+          parts.push('\n【一、页面参考模块 / 版式】');
+          styles.forEach((c, i) => parts.push(`${i + 1}. ${c.dataset.code} ${c.dataset.name}：${c.dataset.prompt}。`));
+        }
+        if (motions.length) {
+          parts.push('\n【二、搭配动效】');
+          motions.forEach((c, i) => parts.push(`${i + 1}. 【填写对应区块】使用「${c.dataset.name}（${c.dataset.en}）」：${c.dataset.prompt}。`));
+        }
+        parts.push('\n要求：配色、字体与间距保持官网现有品牌规范，动效时长控制在 0.25～0.45 秒、整体克制流畅；手机端（390px）自动简化，避免遮挡和晃动。先确认方案再改代码。');
+        copyText(parts.join('\n'), `已复制 ${list.length} 项的组合需求话术`);
+      });
+    })();
+  </script>
+</body>
+</html>
